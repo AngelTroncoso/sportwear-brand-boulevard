@@ -11,7 +11,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import icon from "../assets/icon.asset.json";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -82,11 +81,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DOSISPORT | Tu dosis de deporte" },
-      { name: "description", content: "Ropa deportiva y actitud. Descubre tu próxima dosis en DOSISPORT." },
-      { name: "author", content: "DOSISPORT" },
-      { property: "og:title", content: "DOSISPORT | Tu dosis de deporte" },
-      { property: "og:description", content: "Ropa deportiva y actitud. Descubre tu próxima dosis en DOSISPORT." },
+      { title: "DORISPORT | Tu dosis de deporte" },
+      {
+        name: "description",
+        content: "Ropa deportiva y actitud. Descubre tu próxima dosis en DORISPORT.",
+      },
+      { name: "author", content: "DORISPORT" },
+      { property: "og:title", content: "DORISPORT | Tu dosis de deporte" },
+      {
+        property: "og:description",
+        content: "Ropa deportiva y actitud. Descubre tu próxima dosis en DORISPORT.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -95,10 +100,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: icon.url, type: "image/png" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,

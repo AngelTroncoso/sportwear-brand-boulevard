@@ -1,5 +1,6 @@
-# DOSISPORT
+# DORISPORT
+
 - [x] Definir impresión visual: deportiva y energética; carrito de muestra confirmado.
-- [ ] Crear logo e imágenes originales.
-- [ ] Crear tienda con catálogo de muestra, filtros, detalles y carrito.
-- [ ] Comprobar la tienda en escritorio y teléfono.
+- [x] Corregir nombre y logo a DORISPORT; fotografías originales creadas.
+- [x] Crear tienda con catálogo de muestra, filtros, detalles y carrito.
+- [x] Comprobar la tienda en escritorio y teléfono.
