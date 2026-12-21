@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { ProductAdvisor } from "@/components/product-advisor";
 import {
   ArrowDown,
   ArrowRight,
@@ -373,6 +374,10 @@ function Store() {
             ))}
           </div>
         </section>
+        <ProductAdvisor images={images} onSelect={(product, preferredSize) => {
+          openProduct(product);
+          if (preferredSize !== "any") setSize(preferredSize);
+        }} />
         <section className="section catalog-section" id="catalogo">
           <div className="section-heading">
             <div>

@@ -53,6 +53,29 @@
   );
   --banner-gradient: linear-gradient(90deg, var(--ink) 2%, oklch(0.12 0 0 / 0.2) 75%);
 }
+.advisor-section { background: var(--secondary); }
+.advisor-section .section-kicker { display: inline-flex; align-items: center; gap: 8px; }
+.advisor-intro { max-width: 740px; margin-bottom: 24px; font-size: 15px; color: var(--muted-foreground); }
+.advisor-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; min-width: 0; }
+.advisor-fields > div { min-width: 0; }
+.advisor-fields label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.advisor-fields input, .advisor-fields textarea, .advisor-fields [role="combobox"] { background: var(--card); }
+.advisor-style { grid-column: 1 / -1; }
+.advisor-note { font-size: 12px; line-height: 1.7; color: var(--muted-foreground); margin: 14px 0; }
+.advisor-form .button-primary:disabled { opacity: 0.65; cursor: wait; }
+.advisor-error { margin-top: 18px; padding: 16px; border: 1px solid var(--destructive); font-size: 14px; }
+.advisor-error a { display: block; margin-top: 8px; text-decoration: underline; }
+.advisor-results { margin-top: 28px; }
+.advisor-results h3 { font-family: var(--font-display); font-size: 28px; font-weight: 700; }
+.advisor-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.advisor-card { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; text-align: left; background: var(--card); border: 1px solid var(--border); padding: 12px; align-items: center; }
+.advisor-card:hover { border-color: var(--foreground); }
+.advisor-card img { width: 100px; height: 125px; object-fit: cover; }
+.advisor-card > span { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.advisor-card small { color: var(--muted-foreground); font-size: 11px; }
+.advisor-card strong { font-size: 14px; }
+.advisor-card b { font-size: 14px; }
+.advisor-card-action { display: flex; align-items: center; gap: 5px; font-size: 11px; }
 @layer base {
   * {
     border-color: var(--border);
