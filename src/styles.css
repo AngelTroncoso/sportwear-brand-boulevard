@@ -955,11 +955,13 @@ footer {
   letter-spacing: 1px;
   margin-bottom: 10px;
 }
-.footer-links button {
+.footer-links button,
+.footer-links a {
   color: var(--on-ink-muted);
   font-size: 11px;
 }
-.footer-links button:hover {
+.footer-links button:hover,
+.footer-links a:hover {
   color: var(--primary);
 }
 .footer-manifesto {
@@ -1657,7 +1659,8 @@ footer {
   .footer-links strong {
     font-size: 8px;
   }
-  .footer-links button {
+  .footer-links button,
+  .footer-links a {
     font-size: 10px;
   }
   .footer-bottom {

@@ -43,6 +43,8 @@ import shorts from "@/assets/shorts.asset.json";
 import whiteTee from "@/assets/white-tee.asset.json";
 import blackHoodie from "@/assets/black-hoodie.asset.json";
 
+const whatsappUrl = "https://wa.me/56989669236";
+
 const images: Record<string, string> = {
   tee: tee.url,
   hoodie: hoodie.url,
@@ -628,6 +630,12 @@ function Store() {
             <button onClick={() => setInfo("tallas")}>Guía de tallas</button>
             <button onClick={() => setInfo("envios")}>Envíos y cambios</button>
             <button onClick={() => setInfo("tienda")}>Sobre esta tienda</button>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              Contacto por WhatsApp
+            </a>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +56 9 8966 9236">
+              +56 9 8966 9236
+            </a>
           </div>
           <div className="footer-manifesto">
             MENOS EXCUSAS.
