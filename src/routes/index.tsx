@@ -59,11 +59,12 @@ function LandingPage() {
         aria-label="DORISPORT — Inicio"
       >
         <img
-          src="https://placehold.co/1200x600/0a0a0a/1a1a1a?text=DORISPORT"
-          alt="DORISPORT deportes"
-          className="absolute inset-0 w-full h-full object-cover opacity-20"
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80"
+          alt="Interior de gimnasio moderno con iluminación oscura y atmósfera atlética"
+          className="absolute inset-0 w-full h-full object-cover"
           fetchPriority="high"
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80" />
         <div className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl mx-auto">
           <div className="mb-2 text-green-400 text-xs font-bold tracking-widest uppercase">
@@ -124,9 +125,33 @@ function LandingPage() {
         </div>
       </section>
 
+      {/* Image strip — motivational */}
+      <section className="relative h-64 md:h-[400px] overflow-hidden" aria-label="Entrena con lo mejor">
+        <img
+          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=80"
+          alt="Atleta entrenando con intensidad sobre fondo oscuro"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="relative z-10 flex items-center justify-center h-full">
+          <p
+            className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight text-center px-4"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+          >
+            Entrena con lo mejor
+          </p>
+        </div>
+      </section>
+
       {/* Por qué elegirnos */}
-      <section className="py-20 px-4 bg-black" aria-label="Por qué elegirnos">
-        <div className="max-w-5xl mx-auto text-center">
+      <section className="relative py-20 px-4 bg-black overflow-hidden" aria-label="Por qué elegirnos">
+        <img
+          src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80"
+          alt="Persona entrenando en el gimnasio con equipamiento deportivo"
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-5xl mx-auto text-center">
           <span className="text-green-400 text-xs font-bold tracking-widest uppercase mb-3 block">
             Nuestras ventajas
           </span>
