@@ -1,900 +1,199 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { ProductAdvisor } from "@/components/product-advisor";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  ChevronDown,
-  Heart,
-  Menu,
-  Minus,
-  Plus,
-  Search,
-  ShieldCheck,
-  ShoppingBag,
-  SlidersHorizontal,
-  Truck,
-  X,
-  Zap,
-} from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  addToCart,
-  cartTotal,
-  filterProducts,
-  formatPrice,
-  type CartItem,
-  type Product,
-} from "@/lib/catalog";
-const PLACEHOLDER = "https://placehold.co/400x400/1a1a1a/ffffff?text=PRODUCT";
-const PLACEHOLDER_LOGO = "https://placehold.co/215x48/1a1a1a/ffffff?text=DORISPORT";
-const PLACEHOLDER_HERO = "https://placehold.co/1536x1024/1a1a1a/ffffff?text=DORISPORT";
+import { Trophy, Rocket, MessageCircle, DollarSign } from "lucide-react";
 
-const whatsappUrl = "https://wa.me/56989669236";
-
-const images: Record<string, string> = {
-  tee: PLACEHOLDER,
-  hoodie: PLACEHOLDER,
-  pants: PLACEHOLDER,
-  shorts: PLACEHOLDER,
-  "white-tee": PLACEHOLDER,
-  "black-hoodie": PLACEHOLDER,
-};
-const categories = [
-  { name: "Poleras", image: PLACEHOLDER, sub: "Tu ritmo. Tu estilo." },
-  { name: "Polerones", image: PLACEHOLDER, sub: "Comodidad sin límites." },
-  { name: "Pantalones", image: PLACEHOLDER, sub: "Muévete a tu manera." },
-  { name: "Shorts", image: PLACEHOLDER, sub: "Listos para la acción." },
-];
-interface ShopSearch {
-  category?: string;
-  brand?: string;
-  q?: string;
-  sale?: boolean;
-  sort?: string;
-}
 export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>): ShopSearch => ({
-    ...(typeof search["category"] === "string" ? { category: search["category"] } : {}),
-    ...(typeof search["brand"] === "string" ? { brand: search["brand"] } : {}),
-    ...(typeof search["q"] === "string" ? { q: search["q"] } : {}),
-    ...(search["sale"] === true || search["sale"] === "true" ? { sale: true } : {}),
-    ...(typeof search["sort"] === "string" ? { sort: search["sort"] } : {}),
-  }),
   head: () => ({
     meta: [
-      { title: "DORISPORT | Tu dosis de deporte" },
+      { title: "DORISPORT | Ropa deportiva de calidad" },
       {
         name: "description",
         content:
-          "Encuentra tu próxima dosis de energía. Explora poleras, polerones, pantalones de buzo y shorts de Nike, Adidas, Puma y más en DORISPORT.",
+          "DORISPORT — Ropa deportiva de calidad para campeones. Nike, Adidas, Puma, Under Armour, New Balance, Fila. Contáctanos por WhatsApp.",
       },
-      { property: "og:title", content: "DORISPORT | Tu dosis de deporte" },
+      { property: "og:title", content: "DORISPORT | Ropa deportiva de calidad" },
       {
         property: "og:description",
-        content: "Las marcas que te mueven. Ropa deportiva para entrenar y vivir a tu ritmo.",
+        content: "Ropa deportiva de calidad para campeones. Las mejores marcas, los mejores precios.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Store,
+  component: LandingPage,
 });
 
-function Store() {
-  const search = Route.useSearch();
-  const navigate = Route.useNavigate();
-  const [hydrated, setHydrated] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [selected, setSelected] = useState<Product | null>(null);
-  const [size, setSize] = useState("M");
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [cartOpen, setCartOpen] = useState(false);
-  const [favorites, setFavorites] = useState<number[]>([]);
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [info, setInfo] = useState("");
-  const [added, setAdded] = useState(false);
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
-  const updateSearch = (next: Partial<ShopSearch>) => {
-    void navigate({
-      to: "/",
-      search: (prev) => ({ ...prev, ...next }),
-      replace: true,
-      resetScroll: false,
-    });
-  };
-  const browse = (category = "", sale = false) => {
-    updateSearch({ category, sale, q: "", brand: "" });
-    setFavoritesOnly(false);
-    setMenuOpen(false);
-    document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
-  };
-  let visible = filterProducts(
-    search.category ?? "",
-    search.brand ?? "",
-    search.q ?? "",
-    search.sale ?? false,
-  ).filter((p) => !favoritesOnly || favorites.includes(p.id));
-  if (search.sort === "low") visible = [...visible].sort((a, b) => a.price - b.price);
-  if (search.sort === "high") visible = [...visible].sort((a, b) => b.price - a.price);
-  const count = cart.reduce((total, item) => total + item.quantity, 0);
-  const toggleFavorite = (id: number) =>
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((value) => value !== id) : [...prev, id],
-    );
-  const openProduct = (product: Product) => {
-    setSelected(product);
-    setSize("M");
-    setAdded(false);
-  };
+const WA_URL = "https://wa.me/56986337614";
+
+const brands = ["Nike", "Adidas", "Puma", "Under Armour", "New Balance", "Fila"];
+
+const features = [
+  {
+    icon: Trophy,
+    title: "Calidad garantizada",
+    description: "Solo trabajamos con las mejores marcas deportivas del mercado.",
+  },
+  {
+    icon: Rocket,
+    title: "Entrega rápida",
+    description: "Despacho a todo Chile de forma rápida y segura.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Atención personalizada",
+    description: "Te asesoramos para encontrar exactamente lo que necesitas.",
+  },
+  {
+    icon: DollarSign,
+    title: "Precios competitivos",
+    description: "Los mejores precios sin sacrificar calidad.",
+  },
+];
+
+function LandingPage() {
   return (
-    <div className="store">
-      <div className="announcement">
-        <Zap size={13} fill="currentColor" />
-        <span>
-          ACTIVA TU MEJOR VERSIÓN. <strong>ENCUENTRA TU DOSIS.</strong>
-        </span>
-        <ArrowUpRight size={14} />
-      </div>
-      <header className="site-header">
-        <a href="#" aria-label="DORISPORT inicio" className="logo-link">
-          <img src={PLACEHOLDER_LOGO} alt="DORISPORT" width="215" height="48" />
-        </a>
-        <nav aria-label="Navegación principal">
-          <button className={!search.sale ? "nav-active" : ""} onClick={() => browse()}>
-            Inicio
-          </button>
-          <button onClick={() => browse()}>
-            Catálogo <ChevronDown size={13} />
-          </button>
-          <button
-            onClick={() =>
-              document.getElementById("marcas")?.scrollIntoView({ behavior: "smooth" })
-            }
-          >
-            Marcas
-          </button>
-          <button className="sale-nav" onClick={() => browse("", true)}>
-            Ofertas <span />
-          </button>
-        </nav>
-        <div className="header-actions">
-          <button aria-label="Buscar productos" onClick={() => setSearchOpen(!searchOpen)}>
-            <Search size={21} />
-          </button>
-          <button
-            className={favoritesOnly ? "favorite-active" : ""}
-            aria-label="Ver favoritos"
-            onClick={() => {
-              setFavoritesOnly(!favoritesOnly);
-              document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            <Heart size={21} />
-            {favorites.length > 0 && <span className="tiny-count">{favorites.length}</span>}
-          </button>
-          <span className="header-divider" />
-          <button
-            aria-label={`Abrir carrito, ${count} artículos`}
-            onClick={() => setCartOpen(true)}
-          >
-            <ShoppingBag size={21} />
-            <span className="cart-count">{count}</span>
-          </button>
-          <button
-            className="mobile-menu"
-            aria-label="Abrir menú"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </div>
-      </header>
-      {searchOpen && (
-        <div className="search-bar">
-          <Search size={20} />
-          <input
-            autoFocus
-            aria-label="Buscar por producto o marca"
-            placeholder="¿Cuál es tu próxima dosis? Busca un producto o marca…"
-            value={search.q ?? ""}
-            onChange={(e) => {
-              updateSearch({ q: e.target.value });
-              document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          />
-          <button aria-label="Cerrar búsqueda" onClick={() => setSearchOpen(false)}>
-            <X size={20} />
-          </button>
-        </div>
-      )}
-      {menuOpen && (
-        <div className="mobile-nav">
-          {categories.map((c) => (
-            <button key={c.name} onClick={() => browse(c.name)}>
-              {c.name}
-              <ArrowUpRight size={16} />
-            </button>
-          ))}
-          <button onClick={() => browse("", true)}>
-            Ofertas
-            <ArrowUpRight size={16} />
-          </button>
-        </div>
-      )}
-      <main>
-        <section className="hero" aria-label="Tu dosis de deporte">
-          <img
-            className="hero-image"
-            src={PLACEHOLDER_HERO}
-            alt="Atletas entrenando con ropa deportiva negra en una pista urbana"
-            fetchPriority="high"
-            width="1536"
-            height="1024"
-          />
-          <div className="hero-shade" />
-          <div className="hero-content">
-            <div className="eyebrow">
-              <span /> NO ES SOLO DEPORTE. ES TU ACTITUD.
-            </div>
-            <h1>
-              TU DOSIS
-              <br />
-              DE <em>DEPORTE.</em>
-            </h1>
-            <p>
-              Las marcas que te inspiran. El estilo que te define.
-              <br />
-              Equípate para ir más allá, todos los días.
-            </p>
-            <button className="button-primary" onClick={() => browse()}>
-              EXPLORAR COLECCIÓN <ArrowUpRight size={20} />
-            </button>
-            <div className="hero-note">
-              <span /> ENTRENAR. SUPERARTE. REPETIR.
-            </div>
+    <div className="min-h-screen bg-black text-white font-sans">
+      {/* Hero */}
+      <section
+        className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
+        style={{ background: "linear-gradient(135deg, #000000 0%, #0a1a0a 50%, #111827 100%)" }}
+        aria-label="DORISPORT — Inicio"
+      >
+        <img
+          src="https://placehold.co/1200x600/0a0a0a/1a1a1a?text=DORISPORT"
+          alt="DORISPORT deportes"
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80" />
+        <div className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl mx-auto">
+          <div className="mb-2 text-green-400 text-xs font-bold tracking-widest uppercase">
+            Ropa deportiva · Chile
           </div>
-          <div className="hero-bottom">
-            <span>DISEÑADO PARA MOVERTE.</span>
-            <button
-              aria-label="Descubrir categorías"
-              onClick={() =>
-                document.getElementById("categorias")?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              DESCUBRE TU ESTILO <ArrowDown size={15} />
-            </button>
-            <span>
-              01 <i>/ 01</i>
-            </span>
-          </div>
-          <div className="vertical-label">DORISPORT — SIN LÍMITES</div>
-        </section>
-        <section className="brand-strip" id="marcas" aria-label="Marcas disponibles">
-          <span>
-            LAS MARCAS
-            <br />
-            <strong>QUE TE MUEVEN.</strong>
+          <h1
+            className="text-7xl sm:text-8xl md:text-9xl font-black tracking-tighter leading-none mb-6"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "-0.02em" }}
+          >
+            DORISPORT
+          </h1>
+          <p className="text-xl sm:text-2xl text-gray-300 font-medium mb-10 max-w-xl">
+            Ropa deportiva de calidad para campeones
+          </p>
+          <a
+            href={WA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-black font-bold text-lg transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-green-900/40"
+            style={{ backgroundColor: "#25D366" }}
+          >
+            <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            Contáctanos por WhatsApp
+          </a>
+        </div>
+        <div className="absolute bottom-8 left-0 right-0 flex justify-center animate-bounce">
+          <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </section>
+
+      {/* Marcas */}
+      <section className="py-20 px-4" style={{ background: "#0d0d0d" }} id="marcas" aria-label="Marcas que manejamos">
+        <div className="max-w-4xl mx-auto text-center">
+          <span className="text-green-400 text-xs font-bold tracking-widest uppercase mb-3 block">
+            Nuestro catálogo
           </span>
-          <div className="brand-buttons">
-            <button
-              className="brand-nike"
-              onClick={() => {
-                browse();
-                updateSearch({ brand: "Nike", category: "", sale: false });
-              }}
-            >
-              NIKE
-              <span className="nike-curve" />
-            </button>
-            <button
-              className="brand-adidas"
-              onClick={() => {
-                browse();
-                updateSearch({ brand: "Adidas", category: "", sale: false });
-              }}
-            >
-              <span className="adidas-symbol">
-                <i />
-                <i />
-                <i />
-              </span>
-              adidas
-            </button>
-            <button
-              className="brand-puma"
-              onClick={() => {
-                browse();
-                updateSearch({ brand: "Puma", category: "", sale: false });
-              }}
-            >
-              PUMA<span>®</span>
-            </button>
-            <button
-              className="brand-under"
-              onClick={() => {
-                browse();
-                updateSearch({ brand: "Under Armour", category: "", sale: false });
-              }}
-            >
-              UNDER
-              <br />
-              ARMOUR
-            </button>
-            <span className="more-brands">
-              Y MÁS <Plus size={14} />
-            </span>
-          </div>
-        </section>
-        <section className="section categories-section" id="categorias">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">ELIGE TU PRÓXIMO MOVIMIENTO</span>
-              <h2>
-                UN ESTILO PARA CADA <em>DESAFÍO.</em>
-              </h2>
-            </div>
-            <button className="text-link" onClick={() => browse()}>
-              Ver todo <ArrowUpRight size={17} />
-            </button>
-          </div>
-          <div className="category-grid">
-            {categories.map((c, i) => (
-              <button className="category-card" key={c.name} onClick={() => browse(c.name)}>
-                <span className="category-number">0{i + 1}</span>
-                <img src={c.image} alt={c.name} loading="lazy" />
-                <div className="category-caption">
-                  <div>
-                    <h3>{c.name}</h3>
-                    <span>{c.sub}</span>
-                  </div>
-                  <span className="category-arrow">
-                    <ArrowUpRight size={22} />
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-        <ProductAdvisor images={images} onSelect={(product, preferredSize) => {
-          openProduct(product);
-          if (preferredSize !== "any") setSize(preferredSize);
-        }} />
-        <section className="section catalog-section" id="catalogo">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">TU NUEVA ROTACIÓN EMPIEZA AQUÍ</span>
-              <h2>
-                {favoritesOnly ? "TUS" : search.sale ? "MÁS DEPORTE." : "LOS FAVORITOS."}{" "}
-                <em>
-                  {favoritesOnly ? "FAVORITOS." : search.sale ? "MENOS PRECIO." : "CERO EXCUSAS."}
-                </em>
-              </h2>
-            </div>
-            <span className="collection-label">
-              <span /> SELECCIÓN DORISPORT
-            </span>
-          </div>
-          <div className="catalog-toolbar">
-            <div className="category-tabs">
-              {["Todo", ...categories.map((c) => c.name)].map((c) => (
-                <button
-                  key={c}
-                  className={
-                    (search.category ?? "") === (c === "Todo" ? "" : c) ? "tab-active" : ""
-                  }
-                  onClick={() => updateSearch({ category: c === "Todo" ? "" : c })}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
-            <button className="filter-button" onClick={() => setFiltersOpen(!filtersOpen)}>
-              <SlidersHorizontal size={16} /> Filtros
-              {search.brand && <span className="filter-dot" />}
-            </button>
-          </div>
-          {filtersOpen && (
-            <div className="filter-panel">
-              <div>
-                <label>Marca</label>
-                <Select
-                  value={search.brand || "all"}
-                  onValueChange={(v) => updateSearch({ brand: v === "all" ? "" : v })}
-                >
-                  <SelectTrigger aria-label="Filtrar por marca">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {["Todas las marcas", "Nike", "Adidas", "Puma", "Under Armour"].map((b, i) => (
-                      <SelectItem key={b} value={i === 0 ? "all" : b}>
-                        {b}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+          <h2
+            className="text-4xl sm:text-5xl font-black mb-12 tracking-tight"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+          >
+            Marcas que manejamos
+          </h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            {brands.map((brand) => (
+              <div
+                key={brand}
+                className="border border-gray-800 rounded-xl px-6 py-5 font-black text-xl tracking-widest uppercase hover:border-green-500 hover:text-green-400 transition-colors cursor-default"
+                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+              >
+                {brand}
               </div>
-              <div>
-                <label>Ordenar</label>
-                <Select
-                  value={search.sort || "featured"}
-                  onValueChange={(v) => updateSearch({ sort: v })}
-                >
-                  <SelectTrigger aria-label="Ordenar productos">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="featured">Destacados</SelectItem>
-                    <SelectItem value="low">Precio: menor a mayor</SelectItem>
-                    <SelectItem value="high">Precio: mayor a menor</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <button
-                className="text-link"
-                onClick={() => {
-                  updateSearch({ category: "", brand: "", q: "", sale: false, sort: "" });
-                  setFavoritesOnly(false);
-                }}
-              >
-                Limpiar filtros <X size={14} />
-              </button>
-            </div>
-          )}
-          {(search.q || search.brand || favoritesOnly || search.sale) && (
-            <div className="results-summary">
-              {visible.length} productos {search.brand && `· ${search.brand}`}{" "}
-              {search.q && `· “${search.q}”`} {favoritesOnly && "· Favoritos"}
-              <button
-                onClick={() => {
-                  updateSearch({ brand: "", q: "", sale: false });
-                  setFavoritesOnly(false);
-                }}
-              >
-                Mostrar todos <X size={12} />
-              </button>
-            </div>
-          )}
-          <div className="product-grid">
-            {visible.slice(0, 4).map((product) => (
-              <article className="product-card" key={product.id}>
-                <div className="product-image">
-                  <button
-                    className="product-open"
-                    aria-label={`Ver ${product.name}`}
-                    onClick={() => openProduct(product)}
-                  >
-                    <img
-                      src={images[product.image]}
-                      alt={`${product.name} ${product.color}`}
-                      loading="lazy"
-                    />
-                  </button>
-                  {product.badge && (
-                    <span className={`product-badge ${product.oldPrice ? "discount-badge" : ""}`}>
-                      {product.badge}
-                    </span>
-                  )}
-                  <button
-                    className={`favorite-button ${favorites.includes(product.id) ? "favorite-active" : ""}`}
-                    aria-label={`${favorites.includes(product.id) ? "Quitar" : "Guardar"} ${product.name} en favoritos`}
-                    onClick={() => toggleFavorite(product.id)}
-                  >
-                    <Heart
-                      size={18}
-                      fill={favorites.includes(product.id) ? "currentColor" : "none"}
-                    />
-                  </button>
-                  <button
-                    className="quick-add"
-                    aria-label={`Elegir talla de ${product.name}`}
-                    onClick={() => openProduct(product)}
-                  >
-                    <Plus size={16} /> AGREGAR AL CARRITO
-                  </button>
-                </div>
-                <div className="product-meta">
-                  <span>{product.brand.toUpperCase()}</span>
-                  <span>{product.color}</span>
-                </div>
-                <button className="product-title" onClick={() => openProduct(product)}>
-                  {product.name}
-                </button>
-                <div className="product-price">
-                  <strong>{formatPrice(product.price)}</strong>
-                  {product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}
-                  <span
-                    className={`color-swatch ${product.color === "Gris" ? "swatch-gray" : product.color === "Blanco" ? "swatch-white" : ""}`}
-                  />
-                </div>
-              </article>
             ))}
-          </div>
-          {visible.length === 0 && (
-            <div className="empty-state">
-              <Search size={30} />
-              <h3>
-                {favoritesOnly ? "Todavía no tienes favoritos" : "No encontramos esa combinación"}
-              </h3>
-              <p>
-                {favoritesOnly
-                  ? "Toca el corazón de las prendas que te gusten."
-                  : "Prueba otra marca, categoría o palabra."}
-              </p>
-              <button
-                className="button-dark"
-                onClick={() => {
-                  browse();
-                }}
-              >
-                Explorar productos <ArrowRight size={16} />
-              </button>
-            </div>
-          )}
-          <div className="catalog-bottom">
-            <span>Catálogo de muestra · Precios referenciales en CLP</span>
-            {visible.length > 4 && (
-              <button className="button-outline" onClick={() => setInfo("coleccion")}>
-                EXPLORAR TODA LA COLECCIÓN <ArrowUpRight size={17} />
-              </button>
-            )}
-          </div>
-        </section>
-        <section className="movement-banner">
-          <div className="movement-copy">
-            <span className="section-kicker">LA MOTIVACIÓN SE LLEVA PUESTA.</span>
-            <h2>
-              NO BAJES
-              <br />
-              EL <em>RITMO.</em>
-            </h2>
-            <p>
-              Del entrenamiento a la calle.
-              <br />
-              Tu próxima versión empieza con una decisión.
-            </p>
-            <button className="button-primary" onClick={() => browse("Polerones")}>
-              ENCUENTRA TU ESTILO <ArrowUpRight size={19} />
-            </button>
-          </div>
-          <div className="movement-image">
-            <img src={PLACEHOLDER_HERO} alt="Entrenamiento urbano sin límites" loading="lazy" />
-          </div>
-          <span className="movement-outline">MOVE</span>
-        </section>
-        <div className="energy-strip">
-          <span>TU DOSIS DE ENERGÍA</span>
-          <Zap size={26} fill="currentColor" />
-          <span>SUPERA TUS LÍMITES</span>
-          <Zap size={26} fill="currentColor" />
-          <span>VIVE EN MOVIMIENTO</span>
-          <Zap size={26} fill="currentColor" />
-        </div>
-        <section className="benefits section">
-          <div>
-            <Truck size={28} />
-            <span>
-              <strong>TU DEPORTE, DONDE ESTÉS</strong>
-              <small>Envíos por definir al activar la tienda.</small>
-            </span>
-          </div>
-          <div>
-            <ShieldCheck size={28} />
-            <span>
-              <strong>LAS MARCAS QUE CONOCES</strong>
-              <small>Tu selección deportiva en un solo lugar.</small>
-            </span>
-          </div>
-          <div>
-            <ShoppingBag size={28} />
-            <span>
-              <strong>PRUEBA TU PRÓXIMO LOOK</strong>
-              <small>Explora tallas y arma tu carrito de muestra.</small>
-            </span>
-          </div>
-        </section>
-      </main>
-      <footer>
-        <div className="footer-top">
-          <div>
-            <img src={PLACEHOLDER_LOGO} alt="DORISPORT" width="215" />
-            <p>
-              Más que ropa. Tu dosis diaria de actitud.
-              <br />
-              Para quienes nunca dejan de moverse.
-            </p>
-          </div>
-          <div className="footer-links">
-            <strong>ENCUENTRA TU DOSIS</strong>
-            {categories.map((c) => (
-              <button key={c.name} onClick={() => browse(c.name)}>
-                {c.name}
-              </button>
-            ))}
-          </div>
-          <div className="footer-links">
-            <strong>TE ACOMPAÑAMOS</strong>
-            <button onClick={() => setInfo("tallas")}>Guía de tallas</button>
-            <button onClick={() => setInfo("envios")}>Envíos y cambios</button>
-            <button onClick={() => setInfo("tienda")}>Sobre esta tienda</button>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              Contacto por WhatsApp
-            </a>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +56 9 8966 9236">
-              +56 9 8966 9236
-            </a>
-          </div>
-          <div className="footer-manifesto">
-            MENOS EXCUSAS.
-            <br />
-            <em>MÁS DOSIS.</em>
-            <ArrowUpRight size={34} />
           </div>
         </div>
-        <div className="footer-bottom">
-          <span>© 2026 DORISPORT. Todos los derechos reservados.</span>
-          <span>
-            HECHO PARA MOVERTE. <Zap size={13} />
+      </section>
+
+      {/* Por qué elegirnos */}
+      <section className="py-20 px-4 bg-black" aria-label="Por qué elegirnos">
+        <div className="max-w-5xl mx-auto text-center">
+          <span className="text-green-400 text-xs font-bold tracking-widest uppercase mb-3 block">
+            Nuestras ventajas
           </span>
+          <h2
+            className="text-4xl sm:text-5xl font-black mb-14 tracking-tight"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+          >
+            ¿Por qué elegirnos?
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map(({ icon: Icon, title, description }) => (
+              <div
+                key={title}
+                className="bg-gray-950 border border-gray-800 rounded-2xl p-7 flex flex-col items-center text-center hover:border-green-700 transition-colors"
+              >
+                <div className="w-14 h-14 rounded-full flex items-center justify-center mb-5" style={{ backgroundColor: "#0d2010" }}>
+                  <Icon size={28} className="text-green-400" />
+                </div>
+                <h3 className="font-bold text-lg mb-2 tracking-tight">{title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{description}</p>
+              </div>
+            ))}
+          </div>
         </div>
+      </section>
+
+      {/* CTA Final */}
+      <section
+        className="py-24 px-4 text-center"
+        style={{ background: "linear-gradient(135deg, #060e06 0%, #0d1a0d 100%)" }}
+        aria-label="Contacto"
+      >
+        <div className="max-w-2xl mx-auto">
+          <h2
+            className="text-5xl sm:text-6xl font-black mb-5 tracking-tight"
+            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+          >
+            ¿Listo para equiparte?
+          </h2>
+          <p className="text-gray-300 text-lg mb-10">
+            Escríbenos ahora y te ayudamos a elegir tu equipamiento ideal.
+          </p>
+          <a
+            href={WA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-10 py-5 rounded-full text-black font-black text-xl transition-transform hover:scale-105 active:scale-95 shadow-xl shadow-green-900/50"
+            style={{ backgroundColor: "#25D366" }}
+          >
+            <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-10 px-4 text-center border-t border-gray-900" style={{ background: "#000" }}>
+        <p
+          className="text-3xl font-black tracking-tighter mb-2"
+          style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+        >
+          DORISPORT
+        </p>
+        <p className="text-gray-500 text-sm">© {new Date().getFullYear()} DORISPORT. Todos los derechos reservados.</p>
       </footer>
-      {hydrated && (
-        <span data-testid="shop-ready" className="sr-only">
-          Tienda lista
-        </span>
-      )}
-      <Dialog
-        open={selected !== null}
-        onOpenChange={(open) => {
-          if (!open) setSelected(null);
-        }}
-      >
-        <DialogContent className="product-dialog">
-          {selected && (
-            <>
-              <img className="detail-image" src={images[selected.image]} alt={selected.name} />
-              <div className="detail-copy">
-                <span className="section-kicker">{selected.brand.toUpperCase()}</span>
-                <DialogTitle>{selected.name}</DialogTitle>
-                <DialogDescription>
-                  Comodidad para moverte a tu ritmo. Prenda e imagen ilustrativas del catálogo de
-                  muestra.
-                </DialogDescription>
-                <strong className="detail-price">{formatPrice(selected.price)}</strong>
-                <span className="detail-label">Color: {selected.color}</span>
-                <div className="size-heading">
-                  <span>ELIGE TU TALLA</span>
-                  <button onClick={() => setInfo("tallas")}>Guía de tallas</button>
-                </div>
-                <div className="size-options">
-                  {["S", "M", "L", "XL"].map((s) => (
-                    <button
-                      key={s}
-                      className={s === size ? "size-active" : ""}
-                      aria-pressed={s === size}
-                      onClick={() => {
-                        setSize(s);
-                        setAdded(false);
-                      }}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  className="button-primary"
-                  onClick={() => {
-                    setCart((prev) => addToCart(prev, selected, size));
-                    setAdded(true);
-                  }}
-                >
-                  {added ? (
-                    <>
-                      <Check size={18} /> AGREGADO AL CARRITO
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingBag size={18} /> AGREGAR AL CARRITO
-                    </>
-                  )}
-                </button>
-                {added && (
-                  <button
-                    className="text-link"
-                    onClick={() => {
-                      setSelected(null);
-                      setCartOpen(true);
-                    }}
-                  >
-                    Ver mi carrito <ArrowRight size={16} />
-                  </button>
-                )}
-                <small>Precio referencial · Sin cobros reales</small>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
-      <Dialog open={cartOpen} onOpenChange={setCartOpen}>
-        <DialogContent className="cart-dialog">
-          <DialogTitle>
-            Tu dosis de deporte <ShoppingBag size={22} />
-          </DialogTitle>
-          <DialogDescription>
-            Carrito de muestra · {count} artículos. No se realizan cobros ni pedidos.
-          </DialogDescription>
-          {cart.length ? (
-            <>
-              <div className="cart-items">
-                {cart.map((item) => (
-                  <div className="cart-item" key={`${item.product.id}-${item.size}`}>
-                    <img src={images[item.product.image]} alt={item.product.name} />
-                    <div>
-                      <strong>{item.product.name}</strong>
-                      <span>
-                        {item.product.brand} · Talla {item.size}
-                      </span>
-                      <b>{formatPrice(item.product.price)}</b>
-                      <div className="quantity">
-                        <button
-                          aria-label={`Restar ${item.product.name} talla ${item.size}`}
-                          onClick={() =>
-                            setCart((prev) =>
-                              prev
-                                .map((p) =>
-                                  p.product.id === item.product.id && p.size === item.size
-                                    ? { ...p, quantity: p.quantity - 1 }
-                                    : p,
-                                )
-                                .filter((p) => p.quantity > 0),
-                            )
-                          }
-                        >
-                          <Minus size={13} />
-                        </button>
-                        <span>{item.quantity}</span>
-                        <button
-                          aria-label={`Sumar ${item.product.name} talla ${item.size}`}
-                          onClick={() =>
-                            setCart((prev) => addToCart(prev, item.product, item.size))
-                          }
-                        >
-                          <Plus size={13} />
-                        </button>
-                      </div>
-                    </div>
-                    <button
-                      aria-label={`Eliminar ${item.product.name} talla ${item.size}`}
-                      onClick={() =>
-                        setCart((prev) =>
-                          prev.filter(
-                            (p) => !(p.product.id === item.product.id && p.size === item.size),
-                          ),
-                        )
-                      }
-                    >
-                      <X size={17} />
-                    </button>
-                  </div>
-                ))}
-              </div>
-              <div className="cart-total">
-                <span>Total referencial</span>
-                <strong>{formatPrice(cartTotal(cart))}</strong>
-              </div>
-              <div className="demo-notice">
-                <ShieldCheck size={19} />
-                <p>
-                  Estás probando DORISPORT. El pago en línea se habilitará cuando la tienda esté
-                  lista para vender.
-                </p>
-              </div>
-              <button className="button-dark" onClick={() => setCartOpen(false)}>
-                SEGUIR EXPLORANDO <ArrowRight size={17} />
-              </button>
-            </>
-          ) : (
-            <div className="empty-state">
-              <ShoppingBag size={40} />
-              <h3>Tu carrito espera su primera dosis.</h3>
-              <p>Elige una prenda y selecciona tu talla.</p>
-              <button
-                className="button-primary"
-                onClick={() => {
-                  setCartOpen(false);
-                  browse();
-                }}
-              >
-                EXPLORAR PRODUCTOS <ArrowRight size={17} />
-              </button>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
-      <Dialog
-        open={!!info}
-        onOpenChange={(open) => {
-          if (!open) setInfo("");
-        }}
-      >
-        <DialogContent className="info-dialog">
-          <DialogTitle>
-            {info === "tallas"
-              ? "Guía de tallas referencial"
-              : info === "envios"
-                ? "Envíos y cambios"
-                : info === "coleccion"
-                  ? "Toda la colección"
-                  : "Bienvenido a DORISPORT"}
-          </DialogTitle>
-          <DialogDescription>
-            {info === "tallas"
-              ? "Medidas de pecho orientativas en centímetros. Cada marca puede tener un ajuste distinto; confirma las medidas reales antes de comprar."
-              : info === "envios"
-                ? "Esta versión es una tienda de muestra. Las zonas de envío, plazos, costos y condiciones de cambio se definirán antes de activar las ventas."
-                : info === "coleccion"
-                  ? "Explora las seis prendas de nuestra selección de muestra."
-                  : "DORISPORT reúne estilo deportivo y actitud. Actualmente puedes explorar prendas ilustrativas, guardar favoritos y probar el carrito sin realizar compras."}
-          </DialogDescription>
-          {info === "tallas" && (
-            <table className="size-table">
-              <thead>
-                <tr>
-                  <th>Talla</th>
-                  <th>Pecho (cm)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ["S", "88–96"],
-                  ["M", "96–104"],
-                  ["L", "104–112"],
-                  ["XL", "112–120"],
-                ].map((row) => (
-                  <tr key={row[0]}>
-                    <td>{row[0]}</td>
-                    <td>{row[1]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-          {info === "coleccion" && (
-            <div className="collection-list">
-              {filterProducts("", "", "", false).map((p) => (
-                <button
-                  key={p.id}
-                  onClick={() => {
-                    setInfo("");
-                    openProduct(p);
-                  }}
-                >
-                  <img src={images[p.image]} alt={p.name} />
-                  <span>
-                    <small>{p.brand}</small>
-                    <strong>{p.name}</strong>
-                    <b>{formatPrice(p.price)}</b>
-                  </span>
-                  <ArrowUpRight size={18} />
-                </button>
-              ))}
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
