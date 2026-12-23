@@ -51,7 +51,7 @@ const features = [
 
 function LandingPage() {
   return (
-    <div className="min-h-screen bg-black text-white font-sans">
+    <div className="min-h-screen bg-black text-white font-sans pt-16">
       {/* Hero */}
       <section
         className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
