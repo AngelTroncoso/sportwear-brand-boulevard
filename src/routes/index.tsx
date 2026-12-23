@@ -35,30 +35,25 @@ import {
   type CartItem,
   type Product,
 } from "@/lib/catalog";
-import logo from "@/assets/logo.asset.json";
-import training from "@/assets/training.asset.json";
-import tee from "@/assets/tee.asset.json";
-import hoodie from "@/assets/hoodie.asset.json";
-import pants from "@/assets/pants.asset.json";
-import shorts from "@/assets/shorts.asset.json";
-import whiteTee from "@/assets/white-tee.asset.json";
-import blackHoodie from "@/assets/black-hoodie.asset.json";
+const PLACEHOLDER = "https://placehold.co/400x400/1a1a1a/ffffff?text=PRODUCT";
+const PLACEHOLDER_LOGO = "https://placehold.co/215x48/1a1a1a/ffffff?text=DORISPORT";
+const PLACEHOLDER_HERO = "https://placehold.co/1536x1024/1a1a1a/ffffff?text=DORISPORT";
 
 const whatsappUrl = "https://wa.me/56989669236";
 
 const images: Record<string, string> = {
-  tee: tee.url,
-  hoodie: hoodie.url,
-  pants: pants.url,
-  shorts: shorts.url,
-  "white-tee": whiteTee.url,
-  "black-hoodie": blackHoodie.url,
+  tee: PLACEHOLDER,
+  hoodie: PLACEHOLDER,
+  pants: PLACEHOLDER,
+  shorts: PLACEHOLDER,
+  "white-tee": PLACEHOLDER,
+  "black-hoodie": PLACEHOLDER,
 };
 const categories = [
-  { name: "Poleras", image: tee.url, sub: "Tu ritmo. Tu estilo." },
-  { name: "Polerones", image: hoodie.url, sub: "Comodidad sin límites." },
-  { name: "Pantalones", image: pants.url, sub: "Muévete a tu manera." },
-  { name: "Shorts", image: shorts.url, sub: "Listos para la acción." },
+  { name: "Poleras", image: PLACEHOLDER, sub: "Tu ritmo. Tu estilo." },
+  { name: "Polerones", image: PLACEHOLDER, sub: "Comodidad sin límites." },
+  { name: "Pantalones", image: PLACEHOLDER, sub: "Muévete a tu manera." },
+  { name: "Shorts", image: PLACEHOLDER, sub: "Listos para la acción." },
 ];
 interface ShopSearch {
   category?: string;
@@ -156,7 +151,7 @@ function Store() {
       </div>
       <header className="site-header">
         <a href="#" aria-label="DORISPORT inicio" className="logo-link">
-          <img src={logo.url} alt="DORISPORT" width="215" height="48" />
+          <img src={PLACEHOLDER_LOGO} alt="DORISPORT" width="215" height="48" />
         </a>
         <nav aria-label="Navegación principal">
           <button className={!search.sale ? "nav-active" : ""} onClick={() => browse()}>
@@ -244,7 +239,7 @@ function Store() {
         <section className="hero" aria-label="Tu dosis de deporte">
           <img
             className="hero-image"
-            src={training.url}
+            src={PLACEHOLDER_HERO}
             alt="Atletas entrenando con ropa deportiva negra en una pista urbana"
             fetchPriority="high"
             width="1536"
@@ -576,7 +571,7 @@ function Store() {
             </button>
           </div>
           <div className="movement-image">
-            <img src={training.url} alt="Entrenamiento urbano sin límites" loading="lazy" />
+            <img src={PLACEHOLDER_HERO} alt="Entrenamiento urbano sin límites" loading="lazy" />
           </div>
           <span className="movement-outline">MOVE</span>
         </section>
@@ -615,7 +610,7 @@ function Store() {
       <footer>
         <div className="footer-top">
           <div>
-            <img src={logo.url} alt="DORISPORT" width="215" />
+            <img src={PLACEHOLDER_LOGO} alt="DORISPORT" width="215" />
             <p>
               Más que ropa. Tu dosis diaria de actitud.
               <br />
