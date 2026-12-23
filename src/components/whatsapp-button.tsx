@@ -2,10 +2,12 @@ export function WhatsAppButton() {
   return (
     <>
       <style>{`
-        @keyframes whatsapp-pulse {
-          0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6), 0 4px 16px rgba(0,0,0,0.3); }
-          70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0), 0 4px 16px rgba(0,0,0,0.3); }
-          100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 4px 16px rgba(0,0,0,0.3); }
+        @keyframes whatsapp-bounce {
+          0%   { transform: scale(1);    box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+          30%  { transform: scale(1.25); box-shadow: 0 8px 24px rgba(37,211,102,0.5); }
+          50%  { transform: scale(1.1);  box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
+          70%  { transform: scale(1.2);  box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+          100% { transform: scale(1);    box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
         }
         .whatsapp-btn {
           position: fixed;
@@ -20,13 +22,14 @@ export function WhatsAppButton() {
           border-radius: 50%;
           background-color: #25D366;
           box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-          animation: whatsapp-pulse 2.4s ease-in-out infinite;
+          animation: whatsapp-bounce 2s ease-in-out infinite;
           text-decoration: none;
-          transition: transform 0.2s ease, background-color 0.2s ease;
+          transition: background-color 0.2s ease;
         }
         .whatsapp-btn:hover {
           background-color: #1ebe5d;
-          transform: scale(1.1);
+          animation-play-state: paused;
+          transform: scale(1.15);
         }
         .whatsapp-btn:hover .whatsapp-tooltip {
           opacity: 1;
